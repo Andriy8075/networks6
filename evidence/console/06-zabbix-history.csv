@@ -1,0 +1,31 @@
+time_utc,clock,key,name,value
+2026-11-29T21:45:31Z,1795988731,web.test.fail[lab1-proxy],"Failed step of scenario ""lab1-proxy"".",0
+2026-11-29T21:45:31Z,1795988731,"web.test.rspcode[lab1-proxy,home]","Response code for step ""home"" of scenario ""lab1-proxy"".",200
+2026-11-29T21:45:31Z,1795988731,"web.test.time[lab1-proxy,home,resp]","Response time for step ""home"" of scenario ""lab1-proxy"".",0.003943
+2026-11-29T21:46:02Z,1795988762,web.test.fail[lab1-proxy],"Failed step of scenario ""lab1-proxy"".",0
+2026-11-29T21:46:02Z,1795988762,"web.test.rspcode[lab1-proxy,home]","Response code for step ""home"" of scenario ""lab1-proxy"".",200
+2026-11-29T21:46:02Z,1795988762,"web.test.time[lab1-proxy,home,resp]","Response time for step ""home"" of scenario ""lab1-proxy"".",0.003009
+2026-11-29T21:46:35Z,1795988795,web.test.fail[lab1-proxy],"Failed step of scenario ""lab1-proxy"".",1
+2026-11-29T21:47:05Z,1795988825,web.test.fail[lab1-proxy],"Failed step of scenario ""lab1-proxy"".",1
+2026-11-29T21:47:31Z,1795988851,web.test.fail[lab1-proxy],"Failed step of scenario ""lab1-proxy"".",0
+2026-11-29T21:47:31Z,1795988851,"web.test.rspcode[lab1-proxy,home]","Response code for step ""home"" of scenario ""lab1-proxy"".",200
+2026-11-29T21:47:31Z,1795988851,"web.test.time[lab1-proxy,home,resp]","Response time for step ""home"" of scenario ""lab1-proxy"".",0.00315
+2026-11-29T21:48:11Z,1795988891,web.test.fail[lab1-proxy],"Failed step of scenario ""lab1-proxy"".",1
+2026-11-29T21:48:37Z,1795988917,web.test.fail[lab1-proxy],"Failed step of scenario ""lab1-proxy"".",1
+2026-11-29T21:48:37Z,1795988917,"web.test.rspcode[lab1-proxy,home]","Response code for step ""home"" of scenario ""lab1-proxy"".",502
+2026-11-29T21:48:37Z,1795988917,"web.test.time[lab1-proxy,home,resp]","Response time for step ""home"" of scenario ""lab1-proxy"".",6.315933
+2026-11-29T21:49:05Z,1795988945,web.test.fail[lab1-proxy],"Failed step of scenario ""lab1-proxy"".",1
+2026-11-29T21:49:05Z,1795988945,"web.test.rspcode[lab1-proxy,home]","Response code for step ""home"" of scenario ""lab1-proxy"".",500
+2026-11-29T21:49:05Z,1795988945,"web.test.time[lab1-proxy,home,resp]","Response time for step ""home"" of scenario ""lab1-proxy"".",3.966287
+2026-11-29T21:49:35Z,1795988975,web.test.fail[lab1-proxy],"Failed step of scenario ""lab1-proxy"".",1
+2026-11-29T21:49:35Z,1795988975,"web.test.rspcode[lab1-proxy,home]","Response code for step ""home"" of scenario ""lab1-proxy"".",500
+2026-11-29T21:49:35Z,1795988975,"web.test.time[lab1-proxy,home,resp]","Response time for step ""home"" of scenario ""lab1-proxy"".",4.004512
+2026-11-29T21:50:01Z,1795989001,web.test.fail[lab1-proxy],"Failed step of scenario ""lab1-proxy"".",0
+2026-11-29T21:50:01Z,1795989001,"web.test.rspcode[lab1-proxy,home]","Response code for step ""home"" of scenario ""lab1-proxy"".",200
+2026-11-29T21:50:01Z,1795989001,"web.test.time[lab1-proxy,home,resp]","Response time for step ""home"" of scenario ""lab1-proxy"".",0.004259
+2026-11-29T21:50:31Z,1795989031,web.test.fail[lab1-proxy],"Failed step of scenario ""lab1-proxy"".",0
+2026-11-29T21:50:31Z,1795989031,"web.test.rspcode[lab1-proxy,home]","Response code for step ""home"" of scenario ""lab1-proxy"".",200
+2026-11-29T21:50:31Z,1795989031,"web.test.time[lab1-proxy,home,resp]","Response time for step ""home"" of scenario ""lab1-proxy"".",0.004207
+2026-11-29T21:51:01Z,1795989061,web.test.fail[lab1-proxy],"Failed step of scenario ""lab1-proxy"".",0
+2026-11-29T21:51:01Z,1795989061,"web.test.rspcode[lab1-proxy,home]","Response code for step ""home"" of scenario ""lab1-proxy"".",200
+2026-11-29T21:51:01Z,1795989061,"web.test.time[lab1-proxy,home,resp]","Response time for step ""home"" of scenario ""lab1-proxy"".",0.002294

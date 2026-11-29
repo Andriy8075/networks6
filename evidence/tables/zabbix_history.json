@@ -1,0 +1,212 @@
+[
+  {
+    "key": "web.test.fail[lab1-proxy]",
+    "name": "Failed step of scenario \"lab1-proxy\".",
+    "clock": 1795988731,
+    "time_utc": "2026-11-29T21:45:31Z",
+    "value": "0"
+  },
+  {
+    "key": "web.test.rspcode[lab1-proxy,home]",
+    "name": "Response code for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795988731,
+    "time_utc": "2026-11-29T21:45:31Z",
+    "value": "200"
+  },
+  {
+    "key": "web.test.time[lab1-proxy,home,resp]",
+    "name": "Response time for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795988731,
+    "time_utc": "2026-11-29T21:45:31Z",
+    "value": "0.003943"
+  },
+  {
+    "key": "web.test.fail[lab1-proxy]",
+    "name": "Failed step of scenario \"lab1-proxy\".",
+    "clock": 1795988762,
+    "time_utc": "2026-11-29T21:46:02Z",
+    "value": "0"
+  },
+  {
+    "key": "web.test.rspcode[lab1-proxy,home]",
+    "name": "Response code for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795988762,
+    "time_utc": "2026-11-29T21:46:02Z",
+    "value": "200"
+  },
+  {
+    "key": "web.test.time[lab1-proxy,home,resp]",
+    "name": "Response time for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795988762,
+    "time_utc": "2026-11-29T21:46:02Z",
+    "value": "0.003009"
+  },
+  {
+    "key": "web.test.fail[lab1-proxy]",
+    "name": "Failed step of scenario \"lab1-proxy\".",
+    "clock": 1795988795,
+    "time_utc": "2026-11-29T21:46:35Z",
+    "value": "1"
+  },
+  {
+    "key": "web.test.fail[lab1-proxy]",
+    "name": "Failed step of scenario \"lab1-proxy\".",
+    "clock": 1795988825,
+    "time_utc": "2026-11-29T21:47:05Z",
+    "value": "1"
+  },
+  {
+    "key": "web.test.fail[lab1-proxy]",
+    "name": "Failed step of scenario \"lab1-proxy\".",
+    "clock": 1795988851,
+    "time_utc": "2026-11-29T21:47:31Z",
+    "value": "0"
+  },
+  {
+    "key": "web.test.rspcode[lab1-proxy,home]",
+    "name": "Response code for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795988851,
+    "time_utc": "2026-11-29T21:47:31Z",
+    "value": "200"
+  },
+  {
+    "key": "web.test.time[lab1-proxy,home,resp]",
+    "name": "Response time for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795988851,
+    "time_utc": "2026-11-29T21:47:31Z",
+    "value": "0.00315"
+  },
+  {
+    "key": "web.test.fail[lab1-proxy]",
+    "name": "Failed step of scenario \"lab1-proxy\".",
+    "clock": 1795988891,
+    "time_utc": "2026-11-29T21:48:11Z",
+    "value": "1"
+  },
+  {
+    "key": "web.test.fail[lab1-proxy]",
+    "name": "Failed step of scenario \"lab1-proxy\".",
+    "clock": 1795988917,
+    "time_utc": "2026-11-29T21:48:37Z",
+    "value": "1"
+  },
+  {
+    "key": "web.test.rspcode[lab1-proxy,home]",
+    "name": "Response code for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795988917,
+    "time_utc": "2026-11-29T21:48:37Z",
+    "value": "502"
+  },
+  {
+    "key": "web.test.time[lab1-proxy,home,resp]",
+    "name": "Response time for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795988917,
+    "time_utc": "2026-11-29T21:48:37Z",
+    "value": "6.315933"
+  },
+  {
+    "key": "web.test.fail[lab1-proxy]",
+    "name": "Failed step of scenario \"lab1-proxy\".",
+    "clock": 1795988945,
+    "time_utc": "2026-11-29T21:49:05Z",
+    "value": "1"
+  },
+  {
+    "key": "web.test.rspcode[lab1-proxy,home]",
+    "name": "Response code for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795988945,
+    "time_utc": "2026-11-29T21:49:05Z",
+    "value": "500"
+  },
+  {
+    "key": "web.test.time[lab1-proxy,home,resp]",
+    "name": "Response time for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795988945,
+    "time_utc": "2026-11-29T21:49:05Z",
+    "value": "3.966287"
+  },
+  {
+    "key": "web.test.fail[lab1-proxy]",
+    "name": "Failed step of scenario \"lab1-proxy\".",
+    "clock": 1795988975,
+    "time_utc": "2026-11-29T21:49:35Z",
+    "value": "1"
+  },
+  {
+    "key": "web.test.rspcode[lab1-proxy,home]",
+    "name": "Response code for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795988975,
+    "time_utc": "2026-11-29T21:49:35Z",
+    "value": "500"
+  },
+  {
+    "key": "web.test.time[lab1-proxy,home,resp]",
+    "name": "Response time for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795988975,
+    "time_utc": "2026-11-29T21:49:35Z",
+    "value": "4.004512"
+  },
+  {
+    "key": "web.test.fail[lab1-proxy]",
+    "name": "Failed step of scenario \"lab1-proxy\".",
+    "clock": 1795989001,
+    "time_utc": "2026-11-29T21:50:01Z",
+    "value": "0"
+  },
+  {
+    "key": "web.test.rspcode[lab1-proxy,home]",
+    "name": "Response code for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795989001,
+    "time_utc": "2026-11-29T21:50:01Z",
+    "value": "200"
+  },
+  {
+    "key": "web.test.time[lab1-proxy,home,resp]",
+    "name": "Response time for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795989001,
+    "time_utc": "2026-11-29T21:50:01Z",
+    "value": "0.004259"
+  },
+  {
+    "key": "web.test.fail[lab1-proxy]",
+    "name": "Failed step of scenario \"lab1-proxy\".",
+    "clock": 1795989031,
+    "time_utc": "2026-11-29T21:50:31Z",
+    "value": "0"
+  },
+  {
+    "key": "web.test.rspcode[lab1-proxy,home]",
+    "name": "Response code for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795989031,
+    "time_utc": "2026-11-29T21:50:31Z",
+    "value": "200"
+  },
+  {
+    "key": "web.test.time[lab1-proxy,home,resp]",
+    "name": "Response time for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795989031,
+    "time_utc": "2026-11-29T21:50:31Z",
+    "value": "0.004207"
+  },
+  {
+    "key": "web.test.fail[lab1-proxy]",
+    "name": "Failed step of scenario \"lab1-proxy\".",
+    "clock": 1795989061,
+    "time_utc": "2026-11-29T21:51:01Z",
+    "value": "0"
+  },
+  {
+    "key": "web.test.rspcode[lab1-proxy,home]",
+    "name": "Response code for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795989061,
+    "time_utc": "2026-11-29T21:51:01Z",
+    "value": "200"
+  },
+  {
+    "key": "web.test.time[lab1-proxy,home,resp]",
+    "name": "Response time for step \"home\" of scenario \"lab1-proxy\".",
+    "clock": 1795989061,
+    "time_utc": "2026-11-29T21:51:01Z",
+    "value": "0.002294"
+  }
+]

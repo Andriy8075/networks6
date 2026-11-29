@@ -1,0 +1,148 @@
+lab6/code (Docker SDK)> stop db → check → start db → check
+{
+  "service": "db",
+  "stop_at_utc": "2026-11-29T21:48:57Z",
+  "start_at_utc": "2026-11-29T21:49:57Z",
+  "stopped_containers": [
+    "db"
+  ],
+  "during": {
+    "label": "db_down",
+    "at_utc": "2026-11-29T21:49:03Z",
+    "at_local": "2026-11-29T23:49:03+02:00",
+    "containers": [
+      {
+        "id": "33b218fc8d6d",
+        "name": "code-app-1",
+        "service": "app",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "8d12e21a05b8",
+        "name": "code-app-2",
+        "service": "app",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "ae6deeab0089",
+        "name": "db",
+        "service": "db",
+        "state": "exited",
+        "running": false
+      },
+      {
+        "id": "24b48ef09b40",
+        "name": "proxy",
+        "service": "proxy",
+        "state": "running",
+        "running": true
+      }
+    ],
+    "http": {
+      "ok": true,
+      "status_code": 500,
+      "elapsed_seconds": 3.977,
+      "body": "Database error: Error -2 connecting to db:6379. Name or service not known.",
+      "visit_count": null,
+      "error": null
+    }
+  },
+  "during_late": {
+    "label": "db_down_late",
+    "at_utc": "2026-11-29T21:49:57Z",
+    "at_local": "2026-11-29T23:49:57+02:00",
+    "containers": [
+      {
+        "id": "33b218fc8d6d",
+        "name": "code-app-1",
+        "service": "app",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "8d12e21a05b8",
+        "name": "code-app-2",
+        "service": "app",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "ae6deeab0089",
+        "name": "db",
+        "service": "db",
+        "state": "exited",
+        "running": false
+      },
+      {
+        "id": "24b48ef09b40",
+        "name": "proxy",
+        "service": "proxy",
+        "state": "running",
+        "running": true
+      }
+    ],
+    "http": {
+      "ok": true,
+      "status_code": 500,
+      "elapsed_seconds": 4.01,
+      "body": "Database error: Error -2 connecting to db:6379. Name or service not known.",
+      "visit_count": null,
+      "error": null
+    }
+  },
+  "after": {
+    "label": "db_up",
+    "at_utc": "2026-11-29T21:49:58Z",
+    "at_local": "2026-11-29T23:49:58+02:00",
+    "containers": [
+      {
+        "id": "33b218fc8d6d",
+        "name": "code-app-1",
+        "service": "app",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "8d12e21a05b8",
+        "name": "code-app-2",
+        "service": "app",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "ae6deeab0089",
+        "name": "db",
+        "service": "db",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "24b48ef09b40",
+        "name": "proxy",
+        "service": "proxy",
+        "state": "running",
+        "running": true
+      }
+    ],
+    "http": {
+      "ok": true,
+      "status_code": 200,
+      "elapsed_seconds": 0.03,
+      "body": "Hello from Flask App! Visit count: 96",
+      "visit_count": 96,
+      "error": null
+    }
+  },
+  "recovered_http": {
+    "ok": true,
+    "status_code": 200,
+    "elapsed_seconds": 0.025,
+    "body": "Hello from Flask App! Visit count: 95",
+    "visit_count": 95,
+    "error": null
+  },
+  "high_level": {}
+}
+

@@ -1,0 +1,2 @@
+$ C:\Program Files\Wireshark\tshark.EXE -r C:\Users\Admin\projects\NetworkLabs\lab6\evidence\pcaps\lab6_backend.pcap -Y http -T fields -E header=y -E separator=| -e frame.number -e frame.time_utc -e ip.src -e ip.dst -e tcp.srcport -e tcp.dstport -e http.request.method -e http.response.code -e http.content_type -c 80
+frame.number|frame.time_utc|ip.src|ip.dst|tcp.srcport|tcp.dstport|http.request.method|http.response.code|http.content_type

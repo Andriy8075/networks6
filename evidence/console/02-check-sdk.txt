@@ -1,0 +1,35 @@
+PS C:\Users\Admin\projects\NetworkLabs\lab6\code> .\.venv\Scripts\python.exe check_sdk.py
+{
+  "docker_engine": "28.0.4",
+  "sdk": "7.2.0",
+  "containers": [
+    {
+      "name": "code-app-1",
+      "service": "app",
+      "state": "running",
+      "id": "33b218fc8d6d"
+    },
+    {
+      "name": "code-app-2",
+      "service": "app",
+      "state": "running",
+      "id": "8d12e21a05b8"
+    },
+    {
+      "name": "db",
+      "service": "db",
+      "state": "running",
+      "id": "ae6deeab0089"
+    },
+    {
+      "name": "proxy",
+      "service": "proxy",
+      "state": "running",
+      "id": "7db0abd3bdd4"
+    }
+  ],
+  "http": {
+    "status_code": 200,
+    "body": "Hello from Flask App! Visit count: 51"
+  }
+}

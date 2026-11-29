@@ -1,0 +1,2 @@
+$ C:\Program Files\Wireshark\tshark.EXE -r C:\Users\Admin\projects\NetworkLabs\lab6\evidence\pcaps\lab6_frontend.pcap -Y tcp.port == 8080 && tcp.flags.syn==1 && tcp.flags.ack==0 -T fields -E header=y -E separator=| -e frame.number -e frame.time_utc -e ip.src -e ip.dst -e tcp.dstport -c 20
+frame.number|frame.time_utc|ip.src|ip.dst|tcp.dstport

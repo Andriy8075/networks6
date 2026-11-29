@@ -1,0 +1,10 @@
+PS C:\Users\Admin\projects\NetworkLabs> GET http://127.0.0.1:8080/
+{
+  "ok": false,
+  "status_code": null,
+  "elapsed_seconds": 5.017,
+  "body": null,
+  "visit_count": null,
+  "error": "ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8080): Read timed out. (read timeout=5)"
+}
+

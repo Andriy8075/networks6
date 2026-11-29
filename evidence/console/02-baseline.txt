@@ -1,0 +1,45 @@
+lab6/code (Docker SDK)> list containers + GET http://127.0.0.1:8080/
+{
+  "label": "baseline",
+  "at_utc": "2026-11-29T21:46:15Z",
+  "at_local": "2026-11-29T23:46:15+02:00",
+  "containers": [
+    {
+      "id": "33b218fc8d6d",
+      "name": "code-app-1",
+      "service": "app",
+      "state": "running",
+      "running": true
+    },
+    {
+      "id": "8d12e21a05b8",
+      "name": "code-app-2",
+      "service": "app",
+      "state": "running",
+      "running": true
+    },
+    {
+      "id": "ae6deeab0089",
+      "name": "db",
+      "service": "db",
+      "state": "running",
+      "running": true
+    },
+    {
+      "id": "7db0abd3bdd4",
+      "name": "proxy",
+      "service": "proxy",
+      "state": "running",
+      "running": true
+    }
+  ],
+  "http": {
+    "ok": true,
+    "status_code": 200,
+    "elapsed_seconds": 0.005,
+    "body": "Hello from Flask App! Visit count: 54",
+    "visit_count": 54,
+    "error": null
+  }
+}
+

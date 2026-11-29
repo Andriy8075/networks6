@@ -1,0 +1,8 @@
+$ C:\Program Files\Wireshark\tshark.EXE -r C:\Users\Admin\projects\NetworkLabs\lab6\evidence\pcaps\lab6_host.pcap -Y tcp.port == 8080 && tcp.flags.syn==1 && tcp.flags.ack==0 -T fields -E header=y -E separator=| -e frame.number -e frame.time_utc -e ip.src -e ip.dst -e tcp.dstport -c 20
+frame.number|frame.time_utc|ip.src|ip.dst|tcp.dstport
+1|2026-11-29T21:46:15.717780900Z|127.0.0.1|127.0.0.1|8080
+12|2026-11-29T21:46:16.463442600Z|127.0.0.1|127.0.0.1|8080
+14|2026-11-29T21:46:16.463772700Z|127.0.0.1|127.0.0.1|8080
+16|2026-11-29T21:46:18.521954300Z|127.0.0.1|127.0.0.1|8080
+18|2026-11-29T21:46:19.029531700Z|127.0.0.1|127.0.0.1|8080
+20|2026-11-29T21:46:19.543405400Z|127.0.0.1|127.0.0.1|8080

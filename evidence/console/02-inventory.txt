@@ -1,0 +1,10 @@
+﻿PS C:\Users\Admin\projects\NetworkLabs\lab2\code> .\.venv\Scripts\python.exe inventory.py
+SSH andrii@127.0.0.1:22, проєкт code
+python.exe : Помилка: PasswordRequiredException: private key file is encrypted
+At line:1 char:302
++ ... y`n"; $out += (& .\.venv\Scripts\python.exe inventory.py 2>&1 | Out-S ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Помилка: Passwo...le is encrypted:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+

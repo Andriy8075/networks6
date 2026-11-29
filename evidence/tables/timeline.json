@@ -1,0 +1,619 @@
+{
+  "started_at_utc": "2026-11-29T21:46:10Z",
+  "proxy_url": "http://127.0.0.1:8080/",
+  "project": "code",
+  "events": [
+    {
+      "at_utc": "2026-11-29T21:46:13Z",
+      "event": "capture_started"
+    },
+    {
+      "at_utc": "2026-11-29T21:46:15Z",
+      "event": "baseline",
+      "http": {
+        "ok": true,
+        "status_code": 200,
+        "elapsed_seconds": 0.005,
+        "body": "Hello from Flask App! Visit count: 54",
+        "visit_count": 54,
+        "error": null
+      }
+    },
+    {
+      "at_utc": "2026-11-29T21:46:15Z",
+      "event": "stop_proxy",
+      "stopped": [
+        "proxy"
+      ]
+    },
+    {
+      "at_utc": "2026-11-29T21:47:12Z",
+      "event": "start_proxy",
+      "info": {
+        "compose_code": 0,
+        "compose_out": "",
+        "compose_err": " Container db  Running\n Container code-app-1  Running\n Container code-app-2  Running\n Container proxy  Recreate\n Container proxy  Recreated\n Container db  Waiting\n Container db  Healthy\n Container code-app-2  Waiting\n Container code-app-1  Waiting\n Container code-app-2  Healthy\n Container code-app-1  Healthy\n Container proxy  Starting\n Container proxy  Started\n"
+      }
+    },
+    {
+      "at_utc": "2026-11-29T21:47:19Z",
+      "event": "stop_app",
+      "stopped": [
+        "code-app-2",
+        "code-app-1"
+      ]
+    },
+    {
+      "at_utc": "2026-11-29T21:48:48Z",
+      "event": "start_app",
+      "info": {
+        "compose_code": 0,
+        "compose_out": "",
+        "compose_err": " Container db  Running\n Container code-app-1  Created\n Container code-app-2  Created\n Container db  Waiting\n Container db  Healthy\n Container code-app-2  Starting\n Container code-app-2  Started\n Container code-app-1  Starting\n Container code-app-1  Started\n"
+      }
+    },
+    {
+      "at_utc": "2026-11-29T21:48:57Z",
+      "event": "stop_db",
+      "stopped": [
+        "db"
+      ]
+    },
+    {
+      "at_utc": "2026-11-29T21:49:57Z",
+      "event": "start_db",
+      "info": {
+        "compose_code": 0,
+        "compose_out": "",
+        "compose_err": " Container db  Created\n Container db  Starting\n Container db  Started\n"
+      }
+    }
+  ],
+  "stages": {
+    "baseline": {
+      "label": "baseline",
+      "at_utc": "2026-11-29T21:46:15Z",
+      "at_local": "2026-11-29T23:46:15+02:00",
+      "containers": [
+        {
+          "id": "33b218fc8d6d",
+          "name": "code-app-1",
+          "service": "app",
+          "state": "running",
+          "running": true
+        },
+        {
+          "id": "8d12e21a05b8",
+          "name": "code-app-2",
+          "service": "app",
+          "state": "running",
+          "running": true
+        },
+        {
+          "id": "ae6deeab0089",
+          "name": "db",
+          "service": "db",
+          "state": "running",
+          "running": true
+        },
+        {
+          "id": "7db0abd3bdd4",
+          "name": "proxy",
+          "service": "proxy",
+          "state": "running",
+          "running": true
+        }
+      ],
+      "http": {
+        "ok": true,
+        "status_code": 200,
+        "elapsed_seconds": 0.005,
+        "body": "Hello from Flask App! Visit count: 54",
+        "visit_count": 54,
+        "error": null
+      }
+    },
+    "failure_proxy": {
+      "service": "proxy",
+      "stop_at_utc": "2026-11-29T21:46:15Z",
+      "start_at_utc": "2026-11-29T21:47:12Z",
+      "stopped_containers": [
+        "proxy"
+      ],
+      "during": {
+        "label": "proxy_down",
+        "at_utc": "2026-11-29T21:46:20Z",
+        "at_local": "2026-11-29T23:46:20+02:00",
+        "containers": [
+          {
+            "id": "33b218fc8d6d",
+            "name": "code-app-1",
+            "service": "app",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "8d12e21a05b8",
+            "name": "code-app-2",
+            "service": "app",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "ae6deeab0089",
+            "name": "db",
+            "service": "db",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "7db0abd3bdd4",
+            "name": "proxy",
+            "service": "proxy",
+            "state": "exited",
+            "running": false
+          }
+        ],
+        "http": {
+          "ok": false,
+          "status_code": null,
+          "elapsed_seconds": 2.046,
+          "body": null,
+          "visit_count": null,
+          "error": "ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8080): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=8080): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))"
+        }
+      },
+      "during_late": {
+        "label": "proxy_down_late",
+        "at_utc": "2026-11-29T21:47:12Z",
+        "at_local": "2026-11-29T23:47:12+02:00",
+        "containers": [
+          {
+            "id": "33b218fc8d6d",
+            "name": "code-app-1",
+            "service": "app",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "8d12e21a05b8",
+            "name": "code-app-2",
+            "service": "app",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "ae6deeab0089",
+            "name": "db",
+            "service": "db",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "7db0abd3bdd4",
+            "name": "proxy",
+            "service": "proxy",
+            "state": "exited",
+            "running": false
+          }
+        ],
+        "http": {
+          "ok": false,
+          "status_code": null,
+          "elapsed_seconds": 2.05,
+          "body": null,
+          "visit_count": null,
+          "error": "ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8080): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=8080): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))"
+        }
+      },
+      "after": {
+        "label": "proxy_up",
+        "at_utc": "2026-11-29T21:47:14Z",
+        "at_local": "2026-11-29T23:47:14+02:00",
+        "containers": [
+          {
+            "id": "33b218fc8d6d",
+            "name": "code-app-1",
+            "service": "app",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "8d12e21a05b8",
+            "name": "code-app-2",
+            "service": "app",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "ae6deeab0089",
+            "name": "db",
+            "service": "db",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "24b48ef09b40",
+            "name": "proxy",
+            "service": "proxy",
+            "state": "running",
+            "running": true
+          }
+        ],
+        "http": {
+          "ok": true,
+          "status_code": 200,
+          "elapsed_seconds": 0.004,
+          "body": "Hello from Flask App! Visit count: 80",
+          "visit_count": 80,
+          "error": null
+        }
+      },
+      "recovered_http": {
+        "ok": true,
+        "status_code": 200,
+        "elapsed_seconds": 0.004,
+        "body": "Hello from Flask App! Visit count: 79",
+        "visit_count": 79,
+        "error": null
+      },
+      "high_level": {}
+    },
+    "failure_app": {
+      "service": "app",
+      "stop_at_utc": "2026-11-29T21:47:19Z",
+      "start_at_utc": "2026-11-29T21:48:48Z",
+      "stopped_containers": [
+        "code-app-2",
+        "code-app-1"
+      ],
+      "during": {
+        "label": "app_down",
+        "at_utc": "2026-11-29T21:47:48Z",
+        "at_local": "2026-11-29T23:47:48+02:00",
+        "containers": [
+          {
+            "id": "33b218fc8d6d",
+            "name": "code-app-1",
+            "service": "app",
+            "state": "exited",
+            "running": false
+          },
+          {
+            "id": "8d12e21a05b8",
+            "name": "code-app-2",
+            "service": "app",
+            "state": "exited",
+            "running": false
+          },
+          {
+            "id": "ae6deeab0089",
+            "name": "db",
+            "service": "db",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "24b48ef09b40",
+            "name": "proxy",
+            "service": "proxy",
+            "state": "running",
+            "running": true
+          }
+        ],
+        "http": {
+          "ok": false,
+          "status_code": null,
+          "elapsed_seconds": 5.022,
+          "body": null,
+          "visit_count": null,
+          "error": "ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8080): Read timed out. (read timeout=5)"
+        }
+      },
+      "during_late": {
+        "label": "app_down_late",
+        "at_utc": "2026-11-29T21:48:48Z",
+        "at_local": "2026-11-29T23:48:48+02:00",
+        "containers": [
+          {
+            "id": "33b218fc8d6d",
+            "name": "code-app-1",
+            "service": "app",
+            "state": "exited",
+            "running": false
+          },
+          {
+            "id": "8d12e21a05b8",
+            "name": "code-app-2",
+            "service": "app",
+            "state": "exited",
+            "running": false
+          },
+          {
+            "id": "ae6deeab0089",
+            "name": "db",
+            "service": "db",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "24b48ef09b40",
+            "name": "proxy",
+            "service": "proxy",
+            "state": "running",
+            "running": true
+          }
+        ],
+        "http": {
+          "ok": false,
+          "status_code": null,
+          "elapsed_seconds": 5.035,
+          "body": null,
+          "visit_count": null,
+          "error": "ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8080): Read timed out. (read timeout=5)"
+        }
+      },
+      "after": {
+        "label": "app_up",
+        "at_utc": "2026-11-29T21:48:52Z",
+        "at_local": "2026-11-29T23:48:52+02:00",
+        "containers": [
+          {
+            "id": "33b218fc8d6d",
+            "name": "code-app-1",
+            "service": "app",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "8d12e21a05b8",
+            "name": "code-app-2",
+            "service": "app",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "ae6deeab0089",
+            "name": "db",
+            "service": "db",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "24b48ef09b40",
+            "name": "proxy",
+            "service": "proxy",
+            "state": "running",
+            "running": true
+          }
+        ],
+        "http": {
+          "ok": true,
+          "status_code": 200,
+          "elapsed_seconds": 0.005,
+          "body": "Hello from Flask App! Visit count: 91",
+          "visit_count": 91,
+          "error": null
+        }
+      },
+      "recovered_http": {
+        "ok": true,
+        "status_code": 200,
+        "elapsed_seconds": 0.03,
+        "body": "Hello from Flask App! Visit count: 90",
+        "visit_count": 90,
+        "error": null
+      },
+      "high_level": {
+        "during_manual": {
+          "ok": false,
+          "status_code": null,
+          "elapsed_seconds": 5.017,
+          "body": null,
+          "visit_count": null,
+          "error": "ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8080): Read timed out. (read timeout=5)"
+        },
+        "during_manual_at_utc": "2026-11-29T21:47:53Z",
+        "after_manual": {
+          "ok": true,
+          "status_code": 200,
+          "elapsed_seconds": 0.004,
+          "body": "Hello from Flask App! Visit count: 92",
+          "visit_count": 92,
+          "error": null
+        },
+        "after_manual_at_utc": "2026-11-29T21:48:52Z"
+      }
+    },
+    "failure_db": {
+      "service": "db",
+      "stop_at_utc": "2026-11-29T21:48:57Z",
+      "start_at_utc": "2026-11-29T21:49:57Z",
+      "stopped_containers": [
+        "db"
+      ],
+      "during": {
+        "label": "db_down",
+        "at_utc": "2026-11-29T21:49:03Z",
+        "at_local": "2026-11-29T23:49:03+02:00",
+        "containers": [
+          {
+            "id": "33b218fc8d6d",
+            "name": "code-app-1",
+            "service": "app",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "8d12e21a05b8",
+            "name": "code-app-2",
+            "service": "app",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "ae6deeab0089",
+            "name": "db",
+            "service": "db",
+            "state": "exited",
+            "running": false
+          },
+          {
+            "id": "24b48ef09b40",
+            "name": "proxy",
+            "service": "proxy",
+            "state": "running",
+            "running": true
+          }
+        ],
+        "http": {
+          "ok": true,
+          "status_code": 500,
+          "elapsed_seconds": 3.977,
+          "body": "Database error: Error -2 connecting to db:6379. Name or service not known.",
+          "visit_count": null,
+          "error": null
+        }
+      },
+      "during_late": {
+        "label": "db_down_late",
+        "at_utc": "2026-11-29T21:49:57Z",
+        "at_local": "2026-11-29T23:49:57+02:00",
+        "containers": [
+          {
+            "id": "33b218fc8d6d",
+            "name": "code-app-1",
+            "service": "app",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "8d12e21a05b8",
+            "name": "code-app-2",
+            "service": "app",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "ae6deeab0089",
+            "name": "db",
+            "service": "db",
+            "state": "exited",
+            "running": false
+          },
+          {
+            "id": "24b48ef09b40",
+            "name": "proxy",
+            "service": "proxy",
+            "state": "running",
+            "running": true
+          }
+        ],
+        "http": {
+          "ok": true,
+          "status_code": 500,
+          "elapsed_seconds": 4.01,
+          "body": "Database error: Error -2 connecting to db:6379. Name or service not known.",
+          "visit_count": null,
+          "error": null
+        }
+      },
+      "after": {
+        "label": "db_up",
+        "at_utc": "2026-11-29T21:49:58Z",
+        "at_local": "2026-11-29T23:49:58+02:00",
+        "containers": [
+          {
+            "id": "33b218fc8d6d",
+            "name": "code-app-1",
+            "service": "app",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "8d12e21a05b8",
+            "name": "code-app-2",
+            "service": "app",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "ae6deeab0089",
+            "name": "db",
+            "service": "db",
+            "state": "running",
+            "running": true
+          },
+          {
+            "id": "24b48ef09b40",
+            "name": "proxy",
+            "service": "proxy",
+            "state": "running",
+            "running": true
+          }
+        ],
+        "http": {
+          "ok": true,
+          "status_code": 200,
+          "elapsed_seconds": 0.03,
+          "body": "Hello from Flask App! Visit count: 96",
+          "visit_count": 96,
+          "error": null
+        }
+      },
+      "recovered_http": {
+        "ok": true,
+        "status_code": 200,
+        "elapsed_seconds": 0.025,
+        "body": "Hello from Flask App! Visit count: 95",
+        "visit_count": 95,
+        "error": null
+      },
+      "high_level": {}
+    },
+    "final": {
+      "label": "final",
+      "at_utc": "2026-11-29T21:50:04Z",
+      "at_local": "2026-11-29T23:50:04+02:00",
+      "containers": [
+        {
+          "id": "33b218fc8d6d",
+          "name": "code-app-1",
+          "service": "app",
+          "state": "running",
+          "running": true
+        },
+        {
+          "id": "8d12e21a05b8",
+          "name": "code-app-2",
+          "service": "app",
+          "state": "running",
+          "running": true
+        },
+        {
+          "id": "ae6deeab0089",
+          "name": "db",
+          "service": "db",
+          "state": "running",
+          "running": true
+        },
+        {
+          "id": "24b48ef09b40",
+          "name": "proxy",
+          "service": "proxy",
+          "state": "running",
+          "running": true
+        }
+      ],
+      "http": {
+        "ok": true,
+        "status_code": 200,
+        "elapsed_seconds": 0.006,
+        "body": "Hello from Flask App! Visit count: 98",
+        "visit_count": 98,
+        "error": null
+      }
+    }
+  },
+  "finished_at_utc": "2026-11-29T21:50:04Z"
+}

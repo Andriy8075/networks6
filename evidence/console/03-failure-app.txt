@@ -1,0 +1,168 @@
+lab6/code (Docker SDK)> stop app → check → start app → check
+{
+  "service": "app",
+  "stop_at_utc": "2026-11-29T21:47:19Z",
+  "start_at_utc": "2026-11-29T21:48:48Z",
+  "stopped_containers": [
+    "code-app-2",
+    "code-app-1"
+  ],
+  "during": {
+    "label": "app_down",
+    "at_utc": "2026-11-29T21:47:48Z",
+    "at_local": "2026-11-29T23:47:48+02:00",
+    "containers": [
+      {
+        "id": "33b218fc8d6d",
+        "name": "code-app-1",
+        "service": "app",
+        "state": "exited",
+        "running": false
+      },
+      {
+        "id": "8d12e21a05b8",
+        "name": "code-app-2",
+        "service": "app",
+        "state": "exited",
+        "running": false
+      },
+      {
+        "id": "ae6deeab0089",
+        "name": "db",
+        "service": "db",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "24b48ef09b40",
+        "name": "proxy",
+        "service": "proxy",
+        "state": "running",
+        "running": true
+      }
+    ],
+    "http": {
+      "ok": false,
+      "status_code": null,
+      "elapsed_seconds": 5.022,
+      "body": null,
+      "visit_count": null,
+      "error": "ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8080): Read timed out. (read timeout=5)"
+    }
+  },
+  "during_late": {
+    "label": "app_down_late",
+    "at_utc": "2026-11-29T21:48:48Z",
+    "at_local": "2026-11-29T23:48:48+02:00",
+    "containers": [
+      {
+        "id": "33b218fc8d6d",
+        "name": "code-app-1",
+        "service": "app",
+        "state": "exited",
+        "running": false
+      },
+      {
+        "id": "8d12e21a05b8",
+        "name": "code-app-2",
+        "service": "app",
+        "state": "exited",
+        "running": false
+      },
+      {
+        "id": "ae6deeab0089",
+        "name": "db",
+        "service": "db",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "24b48ef09b40",
+        "name": "proxy",
+        "service": "proxy",
+        "state": "running",
+        "running": true
+      }
+    ],
+    "http": {
+      "ok": false,
+      "status_code": null,
+      "elapsed_seconds": 5.035,
+      "body": null,
+      "visit_count": null,
+      "error": "ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8080): Read timed out. (read timeout=5)"
+    }
+  },
+  "after": {
+    "label": "app_up",
+    "at_utc": "2026-11-29T21:48:52Z",
+    "at_local": "2026-11-29T23:48:52+02:00",
+    "containers": [
+      {
+        "id": "33b218fc8d6d",
+        "name": "code-app-1",
+        "service": "app",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "8d12e21a05b8",
+        "name": "code-app-2",
+        "service": "app",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "ae6deeab0089",
+        "name": "db",
+        "service": "db",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "24b48ef09b40",
+        "name": "proxy",
+        "service": "proxy",
+        "state": "running",
+        "running": true
+      }
+    ],
+    "http": {
+      "ok": true,
+      "status_code": 200,
+      "elapsed_seconds": 0.005,
+      "body": "Hello from Flask App! Visit count: 91",
+      "visit_count": 91,
+      "error": null
+    }
+  },
+  "recovered_http": {
+    "ok": true,
+    "status_code": 200,
+    "elapsed_seconds": 0.03,
+    "body": "Hello from Flask App! Visit count: 90",
+    "visit_count": 90,
+    "error": null
+  },
+  "high_level": {
+    "during_manual": {
+      "ok": false,
+      "status_code": null,
+      "elapsed_seconds": 5.017,
+      "body": null,
+      "visit_count": null,
+      "error": "ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8080): Read timed out. (read timeout=5)"
+    },
+    "during_manual_at_utc": "2026-11-29T21:47:53Z",
+    "after_manual": {
+      "ok": true,
+      "status_code": 200,
+      "elapsed_seconds": 0.004,
+      "body": "Hello from Flask App! Visit count: 92",
+      "visit_count": 92,
+      "error": null
+    },
+    "after_manual_at_utc": "2026-11-29T21:48:52Z"
+  }
+}
+

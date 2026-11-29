@@ -1,0 +1,148 @@
+lab6/code (Docker SDK)> stop proxy → check → start proxy → check
+{
+  "service": "proxy",
+  "stop_at_utc": "2026-11-29T21:46:15Z",
+  "start_at_utc": "2026-11-29T21:47:12Z",
+  "stopped_containers": [
+    "proxy"
+  ],
+  "during": {
+    "label": "proxy_down",
+    "at_utc": "2026-11-29T21:46:20Z",
+    "at_local": "2026-11-29T23:46:20+02:00",
+    "containers": [
+      {
+        "id": "33b218fc8d6d",
+        "name": "code-app-1",
+        "service": "app",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "8d12e21a05b8",
+        "name": "code-app-2",
+        "service": "app",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "ae6deeab0089",
+        "name": "db",
+        "service": "db",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "7db0abd3bdd4",
+        "name": "proxy",
+        "service": "proxy",
+        "state": "exited",
+        "running": false
+      }
+    ],
+    "http": {
+      "ok": false,
+      "status_code": null,
+      "elapsed_seconds": 2.046,
+      "body": null,
+      "visit_count": null,
+      "error": "ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8080): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=8080): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))"
+    }
+  },
+  "during_late": {
+    "label": "proxy_down_late",
+    "at_utc": "2026-11-29T21:47:12Z",
+    "at_local": "2026-11-29T23:47:12+02:00",
+    "containers": [
+      {
+        "id": "33b218fc8d6d",
+        "name": "code-app-1",
+        "service": "app",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "8d12e21a05b8",
+        "name": "code-app-2",
+        "service": "app",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "ae6deeab0089",
+        "name": "db",
+        "service": "db",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "7db0abd3bdd4",
+        "name": "proxy",
+        "service": "proxy",
+        "state": "exited",
+        "running": false
+      }
+    ],
+    "http": {
+      "ok": false,
+      "status_code": null,
+      "elapsed_seconds": 2.05,
+      "body": null,
+      "visit_count": null,
+      "error": "ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8080): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=8080): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))"
+    }
+  },
+  "after": {
+    "label": "proxy_up",
+    "at_utc": "2026-11-29T21:47:14Z",
+    "at_local": "2026-11-29T23:47:14+02:00",
+    "containers": [
+      {
+        "id": "33b218fc8d6d",
+        "name": "code-app-1",
+        "service": "app",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "8d12e21a05b8",
+        "name": "code-app-2",
+        "service": "app",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "ae6deeab0089",
+        "name": "db",
+        "service": "db",
+        "state": "running",
+        "running": true
+      },
+      {
+        "id": "24b48ef09b40",
+        "name": "proxy",
+        "service": "proxy",
+        "state": "running",
+        "running": true
+      }
+    ],
+    "http": {
+      "ok": true,
+      "status_code": 200,
+      "elapsed_seconds": 0.004,
+      "body": "Hello from Flask App! Visit count: 80",
+      "visit_count": 80,
+      "error": null
+    }
+  },
+  "recovered_http": {
+    "ok": true,
+    "status_code": 200,
+    "elapsed_seconds": 0.004,
+    "body": "Hello from Flask App! Visit count: 79",
+    "visit_count": 79,
+    "error": null
+  },
+  "high_level": {}
+}
+

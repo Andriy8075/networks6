@@ -1,0 +1,10 @@
+PS C:\Users\Admin\projects\NetworkLabs> GET http://127.0.0.1:8080/
+{
+  "ok": true,
+  "status_code": 200,
+  "elapsed_seconds": 0.004,
+  "body": "Hello from Flask App! Visit count: 92",
+  "visit_count": 92,
+  "error": null
+}
+

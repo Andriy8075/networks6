@@ -1,0 +1,5 @@
+C:\Users\Admin\projects\NetworkLabs\lab1\code> docker compose up -d db
+ Container db  Created
+ Container db  Starting
+ Container db  Started
+

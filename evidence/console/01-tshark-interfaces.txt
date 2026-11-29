@@ -1,0 +1,16 @@
+C:\Users\Admin\projects\NetworkLabs> C:\Program Files\Wireshark\tshark.EXE -D
+1. \Device\NPF_{F4EB52F4-EEA7-472F-BB12-CC625A712116} (Підключення через локальну мережу* 8)
+2. \Device\NPF_{87010AA1-9406-44BC-90F0-1151ADFC604C} (Підключення через локальну мережу* 7)
+3. \Device\NPF_{16E50F8F-7834-41EE-85E0-F83653812A9E} (Підключення через локальну мережу* 6)
+4. \Device\NPF_{0CF2415A-19A3-4B2F-B45F-1B1E9850E057} (Підключення через мережу Bluetooth)
+5. \Device\NPF_{B316BAD3-FDB9-481F-88CD-F684667A0898} (Wi-Fi)
+6. \Device\NPF_{E7FA2128-2F41-43C8-B8EF-9C96187420F4} (Підключення через локальну мережу* 10)
+7. \Device\NPF_{DF275649-780A-427A-9110-0398B4A80729} (Підключення через локальну мережу* 9)
+8. \Device\NPF_{9A7F7701-E289-4F95-A6F7-5EBAE16FA975} (Ethernet 9)
+9. \Device\NPF_{EB63CEFB-A13A-4F40-97E8-F89A0BEBBE7B} (Ethernet 8)
+10. \Device\NPF_{F68B8C6F-496B-4869-88CE-60219DB2E96F} (vEthernet (WSL (Hyper-V firewall)))
+11. \Device\NPF_{30610CA6-2573-4636-97C6-747B0A2545AD} (Radmin VPN)
+12. \Device\NPF_Loopback (Adapter for loopback traffic capture)
+13. \Device\NPF_{D33AA856-BBA5-471D-9FB1-9449800F1511} (Ethernet)
+14. etwdump (Event Tracing for Windows (ETW) reader)
+

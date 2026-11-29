@@ -1,0 +1,3 @@
+C:\Users\Admin\projects\NetworkLabs> C:\Program Files\Wireshark\tshark.EXE -i 12 -f tcp port 8080 -w C:\Users\Admin\projects\NetworkLabs\lab6\evidence\pcaps\lab6_host.pcap -q
+tshark capture started
+

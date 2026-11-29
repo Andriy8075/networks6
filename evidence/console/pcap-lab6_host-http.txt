@@ -1,0 +1,10 @@
+$ C:\Program Files\Wireshark\tshark.EXE -r C:\Users\Admin\projects\NetworkLabs\lab6\evidence\pcaps\lab6_host.pcap -Y http -T fields -E header=y -E separator=| -e frame.number -e frame.time_utc -e ip.src -e ip.dst -e tcp.srcport -e tcp.dstport -e http.request.method -e http.response.code -e http.content_type -c 80
+frame.number|frame.time_utc|ip.src|ip.dst|tcp.srcport|tcp.dstport|http.request.method|http.response.code|http.content_type
+4|2026-11-29T21:46:15.717929900Z|127.0.0.1|127.0.0.1|60519|8080|GET||
+6|2026-11-29T21:46:15.721536500Z|127.0.0.1|127.0.0.1|8080|60519||200|text/html; charset=utf-8
+43|2026-11-29T21:47:14.577319600Z|127.0.0.1|127.0.0.1|58023|8080|GET||
+45|2026-11-29T21:47:14.580030200Z|127.0.0.1|127.0.0.1|8080|58023||200|text/html; charset=utf-8
+54|2026-11-29T21:47:14.627105700Z|127.0.0.1|127.0.0.1|58024|8080|GET||
+56|2026-11-29T21:47:14.629861400Z|127.0.0.1|127.0.0.1|8080|58024||200|text/html; charset=utf-8
+65|2026-11-29T21:47:43.257401400Z|127.0.0.1|127.0.0.1|50714|8080|GET||
+74|2026-11-29T21:47:48.261089400Z|127.0.0.1|127.0.0.1|62081|8080|GET||

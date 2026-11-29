@@ -1,0 +1,6 @@
+docker SDK> run netshoot on frontend -> lab6_frontend.pcap
+8ccaf765a401527d46ed76ef1ff7e077992ce62ae9a35c565170cdea30e993ce
+
+docker SDK> run netshoot on backend -> lab6_backend.pcap
+47eb57e4ab190fcc3b317fc6bcc7dd19d0cf165145c84a143116fc3962d9f45c
+

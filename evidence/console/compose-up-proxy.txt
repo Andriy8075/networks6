@@ -1,0 +1,15 @@
+C:\Users\Admin\projects\NetworkLabs\lab1\code> docker compose up -d proxy
+ Container db  Running
+ Container code-app-1  Running
+ Container code-app-2  Running
+ Container proxy  Recreate
+ Container proxy  Recreated
+ Container db  Waiting
+ Container db  Healthy
+ Container code-app-2  Waiting
+ Container code-app-1  Waiting
+ Container code-app-2  Healthy
+ Container code-app-1  Healthy
+ Container proxy  Starting
+ Container proxy  Started
+

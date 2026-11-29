@@ -1,0 +1,11 @@
+C:\Users\Admin\projects\NetworkLabs\lab1\code> docker compose up -d app
+ Container db  Running
+ Container code-app-1  Created
+ Container code-app-2  Created
+ Container db  Waiting
+ Container db  Healthy
+ Container code-app-2  Starting
+ Container code-app-2  Started
+ Container code-app-1  Starting
+ Container code-app-1  Started
+
