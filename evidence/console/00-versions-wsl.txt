@@ -1,4 +1,4 @@
-andrii@wsl:/mnt/c/Users/Admin/projects/NetworkLabs/lab1/code\$ docker version
+andrii@DESKTOP-7BD93CN:/mnt/c/Users/Admin/projects/NetworkLabs/lab1/code$ docker version
 Client:
  Version:           28.0.4
  API version:       1.48
@@ -27,16 +27,16 @@ Server: Docker Desktop 4.0.0 ()
   Version:          0.19.0
   GitCommit:        de40ad0
 
-andrii@wsl:.../lab1/code\$ docker compose version
+andrii@DESKTOP-7BD93CN:/mnt/c/Users/Admin/projects/NetworkLabs/lab1/code$ docker compose version
 Docker Compose version v2.34.0-desktop.1
 
-andrii@wsl:.../lab1/code\$ docker compose ps
-NAME         IMAGE            COMMAND                  SERVICE   CREATED          STATUS                    PORTS
-code-app-1   my-app:latest    "python app.py"          app       50 seconds ago   Up 43 seconds (healthy)   8000/tcp
-code-app-2   my-app:latest    "python app.py"          app       50 seconds ago   Up 43 seconds (healthy)   8000/tcp
-db           redis:7-alpine   "docker-entrypoint.s…"   db        50 seconds ago   Up 49 seconds (healthy)   6379/tcp
-proxy        nginx:alpine     "/docker-entrypoint.…"   proxy     50 seconds ago   Up 37 seconds             0.0.0.0:8080->80/tcp
+andrii@DESKTOP-7BD93CN:/mnt/c/Users/Admin/projects/NetworkLabs/lab1/code$ docker compose ps
+NAME         IMAGE            COMMAND                  SERVICE   CREATED          STATUS                  PORTS
+code-app-1   my-app:latest    "python app.py"          app       17 hours ago     Up 17 hours (healthy)   8000/tcp
+code-app-2   my-app:latest    "python app.py"          app       17 hours ago     Up 17 hours (healthy)   8000/tcp
+db           redis:7-alpine   "docker-entrypoint.s…"   db        17 hours ago     Up 17 hours (healthy)   6379/tcp
+proxy        nginx:alpine     "/docker-entrypoint.…"   proxy     10 minutes ago   Up 10 minutes           0.0.0.0:8080->80/tcp
 
-andrii@wsl:...\$ curl -sS http://127.0.0.1:8080/
-Hello from Flask App! Visit count: 19
+andrii@DESKTOP-7BD93CN:/mnt/c/Users/Admin/projects/NetworkLabs/lab1/code$ curl -sS http://127.0.0.1:8080/
+Hello from Flask App! Visit count: 7174
 

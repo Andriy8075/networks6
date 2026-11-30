@@ -1,5 +1,4 @@
-﻿PS C:\Users\Admin\projects\NetworkLabs>
-tshark -v
+PS C:\Users\Admin\projects\NetworkLabs> tshark -v
 TShark (Wireshark) 4.6.10 (v4.6.10-0-geac916f07299).
 
 Copyright 1998-2026 Gerald Combs <gerald@wireshark.org> and contributors.
@@ -42,8 +41,6 @@ Runtime info:
   +xxhash 803
   +Zstandard 1.5.7
 
-
-PS C:\Users\Admin\projects\NetworkLabs\lab6\code>
-.\.venv\Scripts\python.exe -c "import docker; print(docker.__version__)"
+PS C:\Users\Admin\projects\NetworkLabs\lab6\code> .\.venv\Scripts\python.exe -c "import docker; print(docker.__version__)"
 7.2.0
 
