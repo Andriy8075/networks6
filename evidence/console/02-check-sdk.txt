@@ -25,11 +25,11 @@ PS C:\Users\Admin\projects\NetworkLabs\lab6\code> .\.venv\Scripts\python.exe che
       "name": "proxy",
       "service": "proxy",
       "state": "running",
-      "id": "7db0abd3bdd4"
+      "id": "ed8333cb955a"
     }
   ],
   "http": {
     "status_code": 200,
-    "body": "Hello from Flask App! Visit count: 51"
+    "body": "Hello from Flask App! Visit count: 17836"
   }
 }

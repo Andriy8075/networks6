@@ -36,7 +36,7 @@ def main():
         )
     containers.sort(key=lambda row: (row["service"], row["name"]))
     try:
-        response = requests.get(URL, timeout=5)
+        response = requests.get(URL, timeout=50)
         http = {
             "status_code": response.status_code,
             "body": " ".join(response.text.split())[:200],

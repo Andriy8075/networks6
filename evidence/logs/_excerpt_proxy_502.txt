@@ -1,0 +1,7 @@
+﻿# docker logs proxy  (під час збою app)
+# Час: ~2026-11-29T21:48:34Z .. 21:48:50Z
+
+2026/11/29 21:48:34 [error] 27#27: *13 connect() failed (113: Host is unreachable) while connecting to upstream, client: 172.29.0.5, server: , request: "GET / HTTP/1.1", upstream: "http://172.29.0.3:8000/", host: "proxy"
+2026/11/29 21:48:37 [error] 27#27: *13 connect() failed (113: Host is unreachable) while connecting to upstream, client: 172.29.0.5, server: , request: "GET / HTTP/1.1", upstream: "http://172.29.0.2:8000/", host: "proxy"
+172.29.0.5 - - [29/Nov/2026:21:48:37 +0000] "GET / HTTP/1.1" 502 157 "-" "Zabbix" "-"
+2026/11/29 21:48:46 [error] 28#28: *16 connect() failed (113: Host is unreachable) while connecting to upstream, client: 172.29.0.1, server: , request: "GET / HTTP/1.1", upstream: "http://172.29.0.3:8000/", host: "127.0.0.1:8080"

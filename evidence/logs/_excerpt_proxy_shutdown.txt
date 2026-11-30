@@ -1,0 +1,14 @@
+﻿# docker logs proxy  (під час збою proxy, фрагмент)
+# Час зупинки: 2026-11-29T21:46:15Z
+
+172.29.0.1 - - [29/Nov/2026:21:46:15 +0000] "GET / HTTP/1.1" 200 38 "-" "python-requests/2.34.2" "-"
+2026/11/29 21:46:15 [notice] 1#1: signal 3 (SIGQUIT) received, shutting down
+2026/11/29 21:46:15 [notice] 21#21: gracefully shutting down
+2026/11/29 21:46:15 [notice] 24#24: gracefully shutting down
+2026/11/29 21:46:15 [notice] 23#23: exiting
+2026/11/29 21:46:15 [notice] 1#1: signal 17 (SIGCHLD) received while shutting down
+2026/11/29 21:46:15 [notice] 1#1: worker process exit
+2026/11/29 21:46:15 [notice] 1#1: exit
+
+# Далі до 21:47:12Z access-логів немає: контейнер proxy зупинений,
+# тому клієнт не отримує HTTP-статус (немає кому відповісти на :8080).
