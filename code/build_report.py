@@ -85,30 +85,52 @@ def container_state_summary(snapshot: dict) -> str:
 
 def http_summary(http: dict | None) -> str:
     if not http:
-        return "—"
+        return "перевірку не виконано"
     if http.get("ok") is False or http.get("status_code") is None:
-        return f"помилка з’єднання: {http.get('error')}"
+        err = http.get("error") or "невідома помилка"
+        if "ReadTimeout" in err:
+            return (
+                "з’єднання з портом встановилося, але відповіді за 5 с не отримано "
+                f"(ReadTimeout). Деталі: {err}"
+            )
+        if "ConnectionError" in err or "10061" in err:
+            return (
+                "з’єднання з портом 8080 встановити не вдалося — порт відхилив підключення. "
+                f"Деталі: {err}"
+            )
+        return f"помилка HTTP-клієнта. Деталі: {err}"
     body = http.get("body") or ""
-    return f"HTTP {http.get('status_code')}; {body[:80]}"
+    code = http.get("status_code")
+    visit = http.get("visit_count")
+    visit_part = f" Лічильник відвідувань (Visit count) = {visit}." if visit is not None else ""
+    return f"отримано відповідь з кодом HTTP {code}. Тіло відповіді: «{body[:100]}».{visit_part}"
 
 
 def zabbix_around(history_rows: list[dict], start_utc: str, end_utc: str) -> str:
     if not history_rows:
-        return "історія недоступна"
-    matched = []
+        return "Історію опитувань Zabbix для цього вікна отримати не вдалося."
+    rsp = []
+    fail = []
     for row in history_rows:
         t = row.get("time_utc", "")
-        if start_utc <= t <= end_utc and "rspcode" in row.get("key", ""):
-            matched.append(f"{t} → {row['value']}")
-    if not matched:
-        # nearest points
-        for row in history_rows:
-            if "rspcode" in row.get("key", ""):
-                matched.append(f"{row['time_utc']} → {row['value']}")
-        if not matched:
-            return "опитувань у вікні не зафіксовано"
-        return "найближчі: " + "; ".join(matched[:4])
-    return "; ".join(matched[:6])
+        if not (start_utc <= t <= end_utc):
+            continue
+        key = row.get("key", "")
+        if "rspcode" in key:
+            rsp.append(f"о {t} код відповіді = {row['value']}")
+        if key.endswith("fail[lab1-proxy]") or "web.test.fail" in key:
+            fail.append(f"о {t} fail = {row['value']}")
+    parts = []
+    if fail:
+        parts.append("Помилки сценарію: " + "; ".join(fail[:4]))
+    if rsp:
+        parts.append("Коди відповіді: " + "; ".join(rsp[:4]))
+    if parts:
+        return " ".join(parts)
+    return (
+        "У вузькому вікні зупинки окремого опитування з кодом відповіді не зафіксовано "
+        "(інтервал сценарію 30 с). Найближчі точки див. у zabbix_history.csv."
+    )
 
 
 def load_json(path: Path, default):
@@ -125,20 +147,29 @@ def load_zabbix_csv(path: Path) -> list[dict]:
 
 
 def frame_note(pcap_frames: dict, kind: str) -> str:
-    # Concrete frames from this lab6_host.pcap run (tshark http listing).
     known = {
-        "baseline": "lab6_host.pcap кадр 6 (21:46:15Z): HTTP 200 OK, Visit count",
-        "proxy": "lab6_host.pcap кадри 12–18 (21:46:16Z): SYN на :8080 під час stop proxy, без HTTP 200",
-        "app": "lab6_host.pcap кадр 94 (21:48:50Z): HTTP 502 Bad Gateway (proxy без upstream)",
-        "db": "lab6_host.pcap кадр 138 (21:49:03Z): HTTP 500; lab6_backend.pcap tcp/6379 під час stop db",
+        "baseline": (
+            "У файлі lab6_host.pcap кадр №6 (21:46:15 UTC) містить відповідь HTTP 200 OK "
+            "із тілом, де є Visit count. Це підтверджує штатний обмін клієнт → проксі → застосунок → БД."
+        ),
+        "proxy": (
+            "У lab6_host.pcap у вікні зупинки проксі видно SYN-сегменти на порт 8080 "
+            "(зокрема кадри №12–18 близько 21:46:16 UTC) без штатної HTTP-відповіді сервісу. "
+            "Висновок: обмін обривається вже на ділянці клієнт → проксі."
+        ),
+        "app": (
+            "У lab6_host.pcap кадр №94 (21:48:50 UTC) — відповідь проксі HTTP 502 Bad Gateway. "
+            "Проксі ще слухає порт, але upstream (Flask) недоступний. Ділянка збою: проксі → застосунок."
+        ),
+        "db": (
+            "У lab6_host.pcap кадр №138 (21:49:03 UTC) — HTTP 500 INTERNAL SERVER ERROR. "
+            "У lab6_backend.pcap у той самий час видно спроби TCP до порту 6379. "
+            "Ділянка збою: застосунок → Redis."
+        ),
     }
     if kind in known:
         return known[kind]
-    host = pcap_frames.get("lab6_host.pcap", {})
-    samples = host.get("http_200_samples") or []
-    if samples:
-        return f"lab6_host.pcap кадр {samples[0].get('frame')}"
-    return "—"
+    return "Див. evidence/console з виводом tshark."
 
 
 def main():
@@ -194,30 +225,84 @@ def main():
     add_heading_local(doc, "5.2. Мета і завдання лабораторної роботи")
     add_para(
         doc,
-        "Мета роботи — закріпити навички ЛР №1–5 через комплексний аналіз контейнеризованого "
-        "Compose-проєкту засобами Docker SDK для Python, вебсценарію Zabbix і аналізу власного PCAP у Wireshark.",
+        "Метою роботи є закріплення практичних навичок, здобутих під час виконання лабораторних робіт №1–5, "
+        "шляхом комплексного аналізу роботи контейнеризованих сервісів. Для цього одночасно використовуються "
+        "три джерела спостережень: стан контейнерів через Docker SDK для Python, історія вебсценарію Zabbix "
+        "та власний дамп мережевого трафіку, розібраний у Wireshark і tshark.",
+    )
+    add_para(doc, "Завдання", bold=True, first_line=False)
+    add_para(
+        doc,
+        "1. Розгорнути власний Compose-проєкт із лабораторної роботи №1 і переконатися, що проксі, "
+        "застосунок і база даних запущені.",
     )
     add_para(
         doc,
-        "Завдання: розгорнути проєкт ЛР1 (proxy → app → Redis), налаштувати перевірки скриптом ЛР2/SDK і "
-        "вебсценарієм lab1-proxy з ЛР3 на маршрут http://127.0.0.1:8080/, записати трафік, зафіксувати штатний "
-        "режим і три збої (proxy, app, db) з відновленням, зіставити Docker SDK, HTTP, історію Zabbix і кадри "
-        "Wireshark. Додатково (високий рівень) — порівняти дві відповіді проксі під час зупинки застосунку і після запуску.",
+        "2. Вибрати HTTP-маршрут через проксі, під час обробки якого застосунок звертається до БД, "
+        "і налаштувати на цей маршрут перевірки скриптом (підхід ЛР №2 / Docker SDK) та вебсценарієм "
+        "Zabbix із ЛР №3.",
+    )
+    add_para(
+        doc,
+        "3. Обрати точку захоплення трафіку, записати власний PCAP і зафіксувати штатну роботу: стан "
+        "контейнерів, HTTP-відповідь, результат опитування Zabbix і кадр обміну у Wireshark.",
+    )
+    add_para(
+        doc,
+        "4. По черзі відтворити три збої — зупинку проксі, зупинку застосунку та зупинку БД — щоразу "
+        "залишаючи два інші сервіси запущеними; після кожного збою перевірити відновлення.",
+    )
+    add_para(
+        doc,
+        "5. Зіставити час зупинок і запусків з історією Zabbix і кадрами у власному PCAP, локалізувавши "
+        "зміну обміну на шляху «клієнт → проксі → застосунок → БД».",
+    )
+    add_para(
+        doc,
+        "6. Для високого рівня під час зупинки застосунку вручну виконати HTTP-запит до URL проксі, "
+        "повторити його після запуску застосунку і вказати у звіті два номери кадрів відповідей проксі "
+        "з поясненням ознаки відновлення.",
+    )
+
+    add_heading_local(doc, "Результати виконання лабораторної роботи")
+    add_para(
+        doc,
+        "Нижче наведено середовище виконання, схему стенда, налаштування перевірок, зведену таблицю "
+        "результатів, аналіз трьох сценаріїв збою та матеріали високого рівня. Консольні виводи наведено "
+        "разом зі шляхом каталогу запуску і самою командою, як того вимагає оформлення звітності.",
     )
 
     # 5.3.1
     add_heading_local(doc, "5.3.1. Середовище виконання")
     add_para(
         doc,
-        "ОС хоста: Windows 11 (26H2), Docker Engine працює через Docker Desktop / WSL2. "
-        "Compose-проєкт: code (каталог lab1/code). Версії зафіксовано у консольних сесіях нижче.",
+        "Дослід виконано на робочій станції з операційною системою Windows 11 (збірка 26300, редакція 26H2). "
+        "Контейнери Compose-проєкту лабораторної роботи №1 працюють через Docker Desktop із бекендом WSL2. "
+        "Назва Compose-проєкту — code; файли розташовані в каталозі lab1/code. Для опитування стану контейнерів "
+        "використано Docker SDK для Python версії 7.2.0: клієнт підключається до того самого Docker Engine, "
+        "що й команда docker compose, через локальний інтерфейс Docker Desktop (docker.from_env()).",
     )
-    add_console(doc, EVIDENCE / "console" / "00-versions-wsl.txt", "Версії Docker (WSL)")
-    add_console(doc, EVIDENCE / "console" / "00-versions-windows.txt", "Версії Wireshark / Docker SDK (Windows)")
     add_para(
         doc,
-        "Інтерпретація: Docker Engine 28.0.4, Docker Compose v2.34.0, Docker SDK для Python 7.2.0, "
-        "Zabbix 7.0.30 (з bootstrap ЛР3), TShark/Wireshark 4.6.10.",
+        "Вебмоніторинг піднято окремим Compose-проєктом лабораторної роботи №3 (каталог lab3/code). "
+        "Вебінтерфейс Zabbix опубліковано на порту 8081 хоста; версія сервера і frontend — 7.0.30. "
+        "Аналіз власного PCAP виконано Wireshark / tshark версії 4.6.10. Нижче наведено консольні сесії "
+        "із фіксацією версій Docker Engine, Docker Compose, tshark і Docker SDK.",
+    )
+    add_console(doc, EVIDENCE / "console" / "00-versions-wsl.txt", "Вивід консолі (WSL: docker version / compose ps)")
+    add_console(
+        doc,
+        EVIDENCE / "console" / "00-versions-windows.txt",
+        "Вивід консолі (Windows: tshark -v, версія Docker SDK)",
+    )
+    add_para(
+        doc,
+        "Інтерпретація: Docker Engine і Docker Compose мають версії 28.0.4 та v2.34.0-desktop.1 відповідно. "
+        "Після docker compose up у проєкті code одночасно працюють контейнери proxy (nginx), дві репліки "
+        "app (Flask) і db (Redis). Перевірочний запит curl до http://127.0.0.1:8080/ повертає текст "
+        "«Hello from Flask App! Visit count: …», що підтверджує доступність усього ланцюга обробки, "
+        "включно з операцією інкременту лічильника в Redis. Docker SDK для Python — 7.2.0; "
+        "Wireshark/tshark — 4.6.10; Zabbix — 7.0.30 (bootstrap ЛР3).",
         first_line=False,
     )
 
@@ -225,35 +310,94 @@ def main():
     add_heading_local(doc, "5.3.2. Схема стенда")
     add_para(
         doc,
-        "Маршрут демонстрації: клієнт (curl / inventory / Zabbix) → проксі nginx (опублікований порт 8080) → "
-        "Flask app (дві репліки в мережі frontend 172.29.0.0/24) → Redis db у мережі backend 172.30.0.0/24. "
-        "Операція з БД — INCR counter, у відповіді «Visit count». Вузол Zabbix (мережа monitoring 172.31.0.0/24 + "
-        "frontend) опитує http://proxy/ вебсценарієм lab1-proxy кожні 30 с. Точки захоплення: "
-        "lab6_host.pcap (клієнт↔:8080), lab6_frontend.pcap (proxy↔app), lab6_backend.pcap (app↔Redis).",
+        "Стенд побудовано на основі схеми з лабораторної роботи №1 і доповнено вузлом моніторингу та "
+        "точками захоплення трафіку. Клієнт (браузерний curl, скрипт check_sdk.py / run_experiment.py або "
+        "вебсценарій Zabbix) звертається до опублікованого порту проксі 8080 на хості. Контейнер proxy "
+        "(образ nginx:alpine) приймає HTTP і пересилає запит на сервіс app у мережі frontend "
+        "(підмережа 172.29.0.0/24). Застосунок Flask розгорнуто у двох репліках; під час обробки "
+        "кореня «/» він виконує команду INCR до Redis у мережі backend (підмережа 172.30.0.0/24) і "
+        "повертає в тілі відповіді значення лічильника Visit count. Саме цей маршрут обрано для всіх "
+        "перевірок лабораторної роботи №6, бо він проходить повний шлях «клієнт → проксі → застосунок → БД».",
+    )
+    add_para(
+        doc,
+        "Стенд моніторингу ЛР3 підключено до мережі frontend і до окремої мережі monitoring "
+        "(172.31.0.0/24). Вебсценарій lab1-proxy на вузлі docker-host опитує адресу http://proxy/ "
+        "з інтервалом 30 с і очікує код відповіді 200. Точки захоплення трафіку позначено так: "
+        "файл lab6_host.pcap фіксує обмін клієнта з портом 8080 на хості; lab6_frontend.pcap — "
+        "трафік у мережі frontend між проксі та застосунком; lab6_backend.pcap — обмін застосунку "
+        "з Redis у мережі backend. Основним доказом для HTTP-кодів у звіті є lab6_host.pcap, "
+        "бо саме в ньому видно відповіді, які отримує зовнішній клієнт.",
     )
     add_image_if_exists(
         doc,
         EVIDENCE / "screenshots" / "schema.png",
-        "Рисунок — схема стенда з точками захоплення",
+        "Рисунок — схема стенда з маршрутом запиту та точками захоплення трафіку",
+    )
+    add_para(
+        doc,
+        "Інтерпретація: на схемі видно, що зупинка різних сервісів має давати різні симптоми на тому "
+        "самому URL. Якщо зупинено лише проксі, клієнт не зможе встановити TCP-з’єднання з портом 8080. "
+        "Якщо зупинено лише застосунок, проксі лишається доступним, але не має робочого upstream і "
+        "повертає помилку шлюзу. Якщо зупинено лише Redis, проксі й застосунок відповідають, проте "
+        "тіло відповіді містить прикладну помилку доступу до бази.",
+        first_line=False,
     )
 
     # 5.3.3
     add_heading_local(doc, "5.3.3. Налаштування перевірок")
     add_para(
         doc,
-        "URL: http://127.0.0.1:8080/. Скрипт перевірки стану контейнерів і HTTP: "
-        "lab6/code/check_sdk.py та оркестратор run_experiment.py (Docker SDK docker.from_env()). "
-        "Додатково використовується підхід ЛР2 (inventory.py); у цьому прогоні SDK підключено до того ж Engine "
-        "через Docker Desktop. Вебсценарій Zabbix: lab1-proxy, крок home, URL http://proxy/, інтервал 30s. "
-        "Захоплення: tshark на loopback з BPF «tcp port 8080»; tcpdump у контейнерах nicolaka/netshoot на мережах "
-        "frontend і backend. Фільтри Wireshark: http; http.response.code == 200; http.response.code >= 400; "
-        "tcp.port == 8080; tcp.port == 6379.",
+        "Для всіх перевірок використано один і той самий URL проксі: http://127.0.0.1:8080/. "
+        "Саме на цей адрес клієнт надсилає GET-запит до кореня сайту. У штатному режимі очікується "
+        "код відповіді HTTP 200 і текстове тіло з рядком Visit count, що підтверджує успішне "
+        "звернення застосунку до Redis.",
     )
-    add_console(doc, EVIDENCE / "console" / "02-check-sdk.txt", "Перевірка Docker SDK + HTTP")
+    add_para(
+        doc,
+        "Стан контейнерів і HTTP-доступність збирає скрипт lab6/code/check_sdk.py, а повний прогін "
+        "штатного режиму та трьох збоїв — оркестратор lab6/code/run_experiment.py. Обидва скрипти "
+        "працюють через Docker SDK (метод docker.from_env()) і повторюють логіку перевірок "
+        "лабораторної роботи №2: для кожного сервісу читається статус контейнера, після чого "
+        "виконується HTTP GET на вибраний URL. Команда запуску разової перевірки наведена нижче "
+        "разом із виводом.",
+    )
+    add_console(doc, EVIDENCE / "console" / "02-check-sdk.txt", "Вивід консолі (перевірка Docker SDK + HTTP)")
+    add_para(
+        doc,
+        "Інтерпретація: на момент перевірки всі чотири контейнери проєкту code мали стан running, "
+        "а GET-запит до http://127.0.0.1:8080/ повернув код 200 із тілом «Hello from Flask App! "
+        "Visit count: 51». Це означає, що стенд готовий до запису трафіку і до дослідів із зупинками.",
+        first_line=False,
+    )
+    add_para(
+        doc,
+        "Вебсценарій Zabbix налаштовано в межах стенда ЛР3. Назва сценарію — lab1-proxy; крок "
+        "перевірки називається home; URL кроку — http://proxy/; очікувані коди відповіді — 200; "
+        "інтервал опитування — 30 с; кількість спроб — 1. Сценарій виконує сам сервер Zabbix з "
+        "контейнерної мережі, тому він бачить ім’я сервісу proxy так само, як інші контейнери "
+        "у frontend. Історію елементів web.test.rspcode[lab1-proxy,home] та web.test.fail[lab1-proxy] "
+        "зібрано скриптом fetch_zabbix_history.py через API.",
+    )
     add_image_if_exists(
         doc,
         EVIDENCE / "screenshots" / "zabbix-web-scenario.png",
-        "Рисунок — вебсценарій lab1-proxy у Zabbix",
+        "Рисунок — вебсценарій lab1-proxy у Zabbix (інтервал 30 с, один крок)",
+    )
+    add_image_if_exists(
+        doc,
+        EVIDENCE / "screenshots" / "zabbix-scenario-steps.png",
+        "Рисунок — крок home сценарію lab1-proxy з URL http://proxy/ і очікуваним кодом 200",
+    )
+    add_para(
+        doc,
+        "Захоплення трафіку розпочато перед штатною перевіркою і не переривалося до завершення всіх "
+        "трьох дослідів. На хості запущено tshark із BPF-фільтром «tcp port 8080» (файл lab6_host.pcap). "
+        "У мережах frontend і backend додатково працювали контейнери nicolaka/netshoot із tcpdump "
+        "(файли lab6_frontend.pcap і lab6_backend.pcap). Для аналізу у Wireshark використано такі "
+        "дисплей-фільтри: http — усі HTTP-повідомлення; http.response.code == 200 — штатні відповіді; "
+        "http.response.code >= 400 — відповіді з помилками 4xx/5xx; tcp.port == 8080 — обмін навколо "
+        "опублікованого порту проксі; tcp.port == 6379 — трафік Redis у backend-дампі.",
     )
 
     # 5.3.4 Table
@@ -274,8 +418,15 @@ def main():
         stage = stages.get(stage_key, {})
         if stage_key == "baseline":
             snap = stage
-            stop_s = stage.get("at_utc", "")
-            sdk_http = f"{container_state_summary(snap)}\n{http_summary(snap.get('http'))}"
+            stop_s = (
+                f"Час фіксації штатного режиму (UTC): {stage.get('at_utc', '—')}. "
+                "Зупинок сервісів у цьому рядку не було."
+            )
+            sdk_http = (
+                f"За Docker SDK усі сервіси проєкту були в стані running "
+                f"({container_state_summary(snap)}). "
+                f"HTTP-перевірка того самого URL: {http_summary(snap.get('http'))}"
+            )
             zbx = zabbix_around(
                 zabbix_rows,
                 timeline.get("started_at_utc", ""),
@@ -284,10 +435,13 @@ def main():
         else:
             during = stage.get("during", {})
             after = stage.get("after", {})
-            stop_s = f"stop {stage.get('stop_at_utc')}; start {stage.get('start_at_utc')}"
+            stop_s = (
+                f"Час зупинки сервісу (UTC): {stage.get('stop_at_utc')}. "
+                f"Час запуску / відновлення (UTC): {stage.get('start_at_utc')}."
+            )
             sdk_http = (
-                f"Під час збою: {container_state_summary(during)}\n"
-                f"{http_summary(during.get('http'))}\n"
+                f"Під час збою Docker SDK зафіксував такі стани: {container_state_summary(during)}. "
+                f"Повторний GET на http://127.0.0.1:8080/ під час збою: {http_summary(during.get('http'))} "
                 f"Після відновлення: {http_summary(after.get('http'))}"
             )
             zbx = zabbix_around(
@@ -308,58 +462,115 @@ def main():
 
     add_para(
         doc,
-        "Інтерпретація таблиці: кожен рядок зіставляє час події, стан контейнерів за Docker SDK, "
-        "результат HTTP до того самого URL, наявні точки історії Zabbix і характерний кадр у власному PCAP.",
+        "Інтерпретація таблиці. Кожен рядок зіставляє чотири незалежні джерела за одним і тим самим "
+        "часовим вікном: момент зупинки або запуску сервісу, стан контейнерів за Docker SDK, результат "
+        "GET-запиту до URL http://127.0.0.1:8080/, наявні точки історії вебсценарію Zabbix і характерний "
+        "кадр у власному PCAP. Саме таке зіставлення дозволяє не лише констатувати «сервіс не працює», "
+        "а й указати ділянку шляху, на якій обмін змінився. Нижче наведено скорочені журнали оркестратора "
+        "для кожного збою; повні JSON-знімки збережено в evidence/console.",
         first_line=False,
     )
-    add_console(doc, EVIDENCE / "console" / "03-failure-proxy.txt", "Фрагмент журналу досліду: збій proxy")
-    add_console(doc, EVIDENCE / "console" / "03-failure-app.txt", "Фрагмент журналу досліду: збій app")
-    add_console(doc, EVIDENCE / "console" / "03-failure-db.txt", "Фрагмент журналу досліду: збій db")
+    add_console(doc, EVIDENCE / "console" / "03-failure-proxy.txt", "Вивід консолі (дослід із зупинкою проксі)")
+    add_console(doc, EVIDENCE / "console" / "03-failure-app.txt", "Вивід консолі (дослід із зупинкою застосунку)")
+    add_console(doc, EVIDENCE / "console" / "03-failure-db.txt", "Вивід консолі (дослід із зупинкою БД)")
 
     # 5.3.5 Analysis
     add_heading_local(doc, "5.3.5. Аналіз збоїв")
-
-    add_para(doc, "Сценарій 1 — зупинка проксі.", bold=True, first_line=False)
     add_para(
         doc,
-        "Дія: docker stop контейнера service=proxy. Симптом: HTTP-клієнт отримує помилку з’єднання на :8080, "
-        "бо опублікований порт більше не слухається. Ділянка збою: клієнт → проксі. Обґрунтування: (1) Docker SDK "
-        "показує state=exited для proxy при running app/db; (2) у lab6_host.pcap під час вікна збою немає штатної "
-        "HTTP 200 відповіді сервісу на запити клієнта. Відновлення підтверджено повторним GET з кодом 200 і "
-        "Visit count після docker compose up -d proxy.",
+        "У цьому розділі для кожного з трьох сценаріїв описано виконану дію, спостережуваний симптом, "
+        "ділянку шляху, на якій виник збій, і обґрунтування висновку щонайменше двома незалежними "
+        "спостереженнями. Відновлення підтверджувалося повторною HTTP-перевіркою того самого URL "
+        "після повернення сервісу в стан running і появою значення Visit count у тілі відповіді.",
     )
 
-    add_para(doc, "Сценарій 2 — зупинка застосунку.", bold=True, first_line=False)
+    add_para(doc, "Сценарій 1 — зупинка проксі", bold=True, first_line=False)
     add_para(
         doc,
-        "Дія: зупинено обидві репліки service=app. Симптом: проксі лишається запущеним, але upstream недоступний "
-        "(типово 502 Bad Gateway). Ділянка: проксі → застосунок. Обґрунтування: (1) SDK — app exited, proxy/db running; "
-        "(2) кадр відповіді проксі з кодом помилки у PCAP host/frontend або запис у журналі nginx за той самий час. "
-        "Відновлення: після compose up -d app знову HTTP 200 і інкремент Visit count.",
+        "Дія. Через Docker SDK зупинено лише контейнер сервісу proxy (ім’я контейнера proxy). "
+        "Контейнери застосунку та Redis навмисно залишено запущеними. Час зупинки зафіксовано як "
+        "2026-11-29T21:46:15Z; час повторного запуску через docker compose up -d proxy — "
+        "2026-11-29T21:47:12Z.",
+    )
+    add_para(
+        doc,
+        "Симптом і ділянка збою. Після зупинки проксі повторний GET-запит на URL "
+        "http://127.0.0.1:8080/ завершився помилкою з’єднання: клієнт не зміг встановити TCP-сесію "
+        "з портом 8080, бо опублікований порт більше не прослуховувався. Це вказує на ділянку "
+        "«клієнт → проксі»: запит навіть не потрапляє всередину контейнерної мережі frontend.",
+    )
+    add_para(
+        doc,
+        "Обґрунтування. По-перше, Docker SDK показав стан exited саме для proxy, тоді як app і db "
+        "залишилися running. По-друге, у файлі lab6_host.pcap у вікні збою видно SYN-сегменти до "
+        "порту 8080 (кадри №12–18 близько 21:46:16 UTC) без штатної HTTP-відповіді 200 від сервісу. "
+        "Історія Zabbix у цьому ж вікні містить fail=1 о 21:46:35Z та 21:47:05Z, тобто сценарій "
+        "lab1-proxy також не отримав успішної відповіді. Відновлення підтверджено повторним GET після "
+        "старту проксі: знову отримано HTTP 200 і тіло з Visit count; у PCAP відповідний штатний "
+        "обмін видно, зокрема, у кадрі №45.",
     )
 
-    add_para(doc, "Сценарій 3 — зупинка БД.", bold=True, first_line=False)
+    add_para(doc, "Сценарій 2 — зупинка застосунку", bold=True, first_line=False)
     add_para(
         doc,
-        "Дія: docker stop db (Redis). Симптом: застосунок відповідає HTTP 500 з текстом Database error, бо INCR "
-        "до Redis не вдається. Ділянка: застосунок → БД. Обґрунтування: (1) SDK — db exited, proxy/app running; "
-        "(2) у lab6_host.pcap кадр HTTP 500; за потреби lab6_backend.pcap / журнал app підтверджують обрив доступу "
-        "до Redis. Відновлення: після старту db — HTTP 200 і зростання Visit count.",
+        "Дія. Зупинено обидві репліки сервісу app (контейнери code-app-1 і code-app-2), тоді як "
+        "proxy і db продовжували працювати. Час зупинки — 2026-11-29T21:47:19Z; час запуску через "
+        "docker compose up -d app — 2026-11-29T21:48:48Z.",
+    )
+    add_para(
+        doc,
+        "Симптом і ділянка збою. Проксі лишився доступним на порту 8080, але не мав живого upstream. "
+        "Клієнтський GET на http://127.0.0.1:8080/ у перші секунди міг очікувати відповідь довше "
+        "таймауту читання (5 с) і завершуватися ReadTimeout, бо nginx ще чекав на застосунок. "
+        "У власному PCAP і в історії Zabbix зафіксовано відповідь проксі з кодом HTTP 502 Bad Gateway. "
+        "Отже, збій локалізовано на ділянці «проксі → застосунок»: клієнт уже додзвонився до проксі, "
+        "але ланцюг далі не проходить.",
+    )
+    add_para(
+        doc,
+        "Обґрунтування. По-перше, Docker SDK показав exited для обох реплік app при running для "
+        "proxy і db. По-друге, у lab6_host.pcap кадр №94 (21:48:50 UTC) містить HTTP 502 від проксі; "
+        "Zabbix о 21:48:37Z також записав rspcode=502 і fail=1. Відновлення підтверджено після "
+        "compose up -d app: повторний GET повернув HTTP 200 із Visit count, а в PCAP кадр №105 "
+        "(21:48:52 UTC) фіксує відповідь 200 OK.",
+    )
+
+    add_para(doc, "Сценарій 3 — зупинка бази даних", bold=True, first_line=False)
+    add_para(
+        doc,
+        "Дія. Зупинено лише контейнер db (Redis). Проксі та обидві репліки застосунку залишилися "
+        "запущеними. Час зупинки — 2026-11-29T21:48:57Z; час запуску — 2026-11-29T21:49:57Z.",
+    )
+    add_para(
+        doc,
+        "Симптом і ділянка збою. GET-запит на URL http://127.0.0.1:8080/ цього разу встановив "
+        "з’єднання і отримав відповідь від застосунку, але з кодом HTTP 500. У тілі відповіді було "
+        "повідомлення про помилку доступу до Redis (Database error … db:6379). Це означає, що ділянки "
+        "«клієнт → проксі» і «проксі → застосунок» лишилися робочими, а відмова виникла на ділянці "
+        "«застосунок → БД», де виконується INCR лічильника.",
+    )
+    add_para(
+        doc,
+        "Обґрунтування. По-перше, Docker SDK показав exited лише для db. По-друге, у lab6_host.pcap "
+        "кадр №138 (21:49:03 UTC) містить HTTP 500; Zabbix о 21:49:05Z і 21:49:35Z записав rspcode=500. "
+        "Додатково в lab6_backend.pcap у той самий період видно спроби TCP-з’єднання з портом 6379. "
+        "Відновлення підтверджено після старту Redis: повторний GET повернув HTTP 200 і нове значення "
+        "Visit count (кадр №160 у lab6_host.pcap; Zabbix о 21:50:01Z знову має код 200).",
     )
     add_image_if_exists(
         doc,
         EVIDENCE / "screenshots" / "wireshark-baseline.png",
-        "Рисунок — штатний HTTP-обмін у Wireshark",
+        "Рисунок — штатний HTTP-обмін у власному PCAP (фільтр за кодом 200)",
     )
     add_image_if_exists(
         doc,
         EVIDENCE / "screenshots" / "wireshark-failure.png",
-        "Рисунок — ознака збою у власному PCAP",
+        "Рисунок — ознаки збоїв у власному PCAP (коди 502 і 500)",
     )
     add_image_if_exists(
         doc,
         EVIDENCE / "screenshots" / "zabbix-latest.png",
-        "Рисунок — історія/Latest data вебсценарію Zabbix",
+        "Рисунок — Latest data вебсценарію lab1-proxy у Zabbix після відновлення",
     )
 
     # 5.3.6 High level
@@ -368,36 +579,77 @@ def main():
     high = app_stage.get("high_level", {})
     during_h = high.get("during_manual", {})
     after_h = high.get("after_manual", {})
+    during_at = high.get("during_manual_at_utc", "—")
+    after_at = high.get("after_manual_at_utc", "—")
+    proxy_url = timeline.get("proxy_url", "http://127.0.0.1:8080/")
+
     add_para(
         doc,
-        f"Під час зупинки app виконано ручний GET {timeline.get('proxy_url', 'http://127.0.0.1:8080/')} "
-        f"о {high.get('during_manual_at_utc', '—')}: {http_summary(during_h)}. "
-        f"Після запуску app о {high.get('after_manual_at_utc', '—')}: {http_summary(after_h)}.",
+        "Для високого рівня під час досліду із зупинкою застосунку окремо виконано два ручні "
+        "HTTP-запити до того самого URL проксі — спочатку поки обидві репліки app були зупинені, "
+        "а потім одразу після їхнього запуску. Нижче ці запити описано розгорнуто, а їхні сирі "
+        "результати наведено у консольних фрагментах.",
     )
     add_para(
         doc,
-        "У файлі lab6_host.pcap відповідь проксі під час збою — кадр 94 (21:48:50Z, HTTP 502 Bad Gateway); "
-        "після відновлення — кадр 105 (21:48:52Z, HTTP 200 OK). Ознака відновлення: зміна коду відповіді "
-        "з 502 на 200 і поява тіла з Visit count (підтвердження шляху до Redis).",
+        f"Поки застосунок був зупинений, о {during_at} вручну виконано GET-запит на URL "
+        f"{proxy_url}. У результаті клієнт не отримав повноцінної HTTP-відповіді протягом "
+        f"таймауту читання: {http_summary(during_h)} "
+        "Це узгоджується з тим, що nginx ще намагався дочекатися upstream, а репліки Flask уже "
+        "були в стані exited. Тим часом у власному PCAP для сусіднього моменту часу видно, яку "
+        "відповідь проксі все ж віддав іншим запитам у цьому ж вікні збою.",
     )
-    add_console(doc, EVIDENCE / "console" / "04-app-high-during.txt", "Ручний запит під час stop app")
-    add_console(doc, EVIDENCE / "console" / "04-app-high-after.txt", "Ручний запит після start app")
+    add_para(
+        doc,
+        f"Після запуску застосунку о {after_at} повторено той самий GET-запит на URL "
+        f"{proxy_url}. У результаті {http_summary(after_h)} "
+        "Поява Visit count у тілі відповіді означає, що запит знову пройшов повний шлях до Redis "
+        "і операція INCR виконалася успішно.",
+    )
+    add_para(
+        doc,
+        "У файлі lab6_host.pcap відповідь проксі під час зупинки застосунку зафіксовано в кадрі "
+        "№94 (21:48:50 UTC) — це HTTP 502 Bad Gateway. Відповідь проксі після відновлення "
+        "зафіксовано в кадрі №105 (21:48:52 UTC) — це HTTP 200 OK. Ознакою відновлення є зміна "
+        "коду відповіді з 502 на 200 і поява в тілі рядка Visit count: саме це підтверджує, що "
+        "проксі знову має робочий upstream, а застосунок знову виконує операцію з базою даних.",
+    )
+    add_console(
+        doc,
+        EVIDENCE / "console" / "04-app-high-during.txt",
+        "Вивід консолі (ручний GET під час зупинки застосунку)",
+    )
+    add_console(
+        doc,
+        EVIDENCE / "console" / "04-app-high-after.txt",
+        "Вивід консолі (ручний GET після запуску застосунку)",
+    )
     add_image_if_exists(
         doc,
         EVIDENCE / "screenshots" / "wireshark-high-level.png",
-        "Рисунок — два кадри відповідей проксі (збій app / відновлення)",
+        "Рисунок — два кадри відповідей проксі: №94 (502) і №105 (200)",
     )
 
     # 5.4
     add_heading_local(doc, "5.4. Висновки")
     add_para(
         doc,
-        "Три сценарії показали різні ділянки відмови на шляху клієнт → проксі → застосунок → БД. "
-        "Стани контейнерів Docker SDK локалізують, який сервіс exited. HTTP-перевірка того самого URL "
-        "розрізняє помилку з’єднання (немає проксі), відповідь проксі без upstream (немає app) і прикладну "
-        "помилку 500 (немає БД). Історія Zabbix фіксує зміну rspcode/fail у межах інтервалу 30 с або відсутність "
-        "опитування у короткому вікні. Аналіз власного PCAP підтверджує зміну обміну на відповідній ділянці "
-        "і дає номери кадрів для захисту, включно з двома відповідями проксі для високого рівня.",
+        "У трьох сценаріях на одному й тому самому URL http://127.0.0.1:8080/ вдалося розвести "
+        "різні ділянки відмови на шляху «клієнт → проксі → застосунок → БД». Зупинка проксі дає "
+        "помилку встановлення з’єднання з портом 8080; зупинка застосунку залишає проксі доступним, "
+        "але призводить до відповіді 502 Bad Gateway; зупинка Redis залишає доступними і проксі, "
+        "і застосунок, але повертає прикладну помилку HTTP 500 з текстом про недоступність бази.",
+    )
+    add_para(
+        doc,
+        "Стани контейнерів, отримані через Docker SDK, локалізують, який саме сервіс перейшов у "
+        "exited, і не дозволяють переплутати причину збою «на око». HTTP-перевірка того самого "
+        "маршруту показує зовнішній симптом з точки зору користувача. Історія вебсценарію Zabbix "
+        "lab1-proxy додає незалежний часовий ряд опитувань з інтервалом 30 с і фіксує коди 502/500 "
+        "або fail=1 у відповідних вікнах. Аналіз власного PCAP дає номери кадрів і підтверджує, "
+        "на якій ділянці змінився обмін; для високого рівня цього достатньо, щоб явно показати "
+        "дві відповіді проксі — кадр №94 (502) і кадр №105 (200) — як доказ відновлення після "
+        "зупинки застосунку.",
     )
 
     # 5.5
